@@ -24,7 +24,7 @@ spec:
             - --max-model-len=2048
             - --gpu-memory-utilization=0.85
             # Raised from 16 after load testing. See the results in README.md.
-            - --max-num-seqs=32
+            - --max-num-seqs=24
             - --enforce-eager
           ports:
             - containerPort: 8000
