@@ -18,8 +18,8 @@ curl / load test ──▶ Service ──▶ vLLM pod (Qwen2.5-1.5B) ──▶ G
 
 | Path | Purpose |
 |---|---|
-| `k8s/vllm.yaml` | vLLM Deployment and Service |
-| `k8s/vllm-monitor.yaml` | Tells Prometheus to collect vLLM's metrics |
+| `llm-inference-gitops/apps/vllm/vllm.yaml` | vLLM Deployment and Service |
+| `llm-inference-gitops/apps/vllm/vllm-monitor.yaml` | Tells Prometheus to collect vLLM's metrics |
 | `grafana/dashboard.json` | Requests waiting, requests running, KV cache usage |
 | `scripts/load-test.sh` | Sends many requests at once and times them |
 
@@ -81,7 +81,7 @@ helm install monitoring prometheus-community/kube-prometheus-stack \
 
 **5. Deploy vLLM**
 
-Change the `hostPath` in `k8s/vllm.yaml` to a folder on your machine first.
+Change the `hostPath` in `llm-inference-gitops/apps/vllm/vllm.yaml` to a folder on your machine first and the `repoURL` in `argocd/vllm-app.yaml` to your fork.
 
 ```bash
 kubectl apply -f k8s/
