@@ -1,0 +1,12 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: vllm
+spec:
+  selector:
+    matchLabels: {app: vllm}
+  endpoints:
+    - port: vllm
+      path: /metrics
+      # The queue in the load test lasts about 10 seconds, so 30s could miss it.
+      interval: 5s
